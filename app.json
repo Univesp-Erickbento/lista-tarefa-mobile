@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Lista de Tarefas",
+    "slug": "lista-tarefas-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.familia.listadetarefas",
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F4F0"
+      }
+    },
+    "extra": {
+      "apiUrl": "http://10.0.2.2:8080"
+    }
+  }
+}

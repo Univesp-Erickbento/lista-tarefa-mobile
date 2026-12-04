@@ -4,6 +4,24 @@ Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.0] - 2026-12-04
+
+### Adicionado
+- Contexto de autenticação (`AuthContext`) com persistência de sessão (`token` e `usuario`) no `AsyncStorage`.
+- Tela de login (`LoginScreen`) integrada ao endpoint `POST /auth/login`.
+- Tela de cadastro (`RegisterScreen`) para criação de família e administrador via `POST /auth/cadastro`.
+- Botão **Sair** no cabeçalho da tela inicial (`HomeScreen`).
+
+### Alterado
+- Navegação principal (`RootNavigation`) condicionada ao estado de autenticação, separando o fluxo de login/cadastro das abas principais.
+- `HomeScreen` passou a utilizar o usuário autenticado no lugar do usuário fixo temporário.
+- URL padrão da API em `app.json` ajustada para `http://192.168.15.4:8080` para testes na rede local.
+
+### Corrigido
+- Adicionado `SafeAreaView` (`edges={["top"]}`) no `App.tsx` para evitar sobreposição do conteúdo com a status bar e câmera frontal no Android.
+- Adicionado interceptador de resposta HTTP para limpar a sessão e redirecionar ao login quando a API retornar `401`.
+- Tratamento de erros nas requisições de `HomeScreen` e `RankingScreen` para evitar alertas de promise rejeitada sem tratamento.
+
 ## [0.2.0] - 2026-12-03
 
 ### Adicionado

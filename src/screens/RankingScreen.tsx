@@ -9,7 +9,7 @@ export function RankingScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      meuRanking("semana").then(setEntradas);
+      meuRanking("semana").then(setEntradas).catch(() => setEntradas([]));
     }, [])
   );
 

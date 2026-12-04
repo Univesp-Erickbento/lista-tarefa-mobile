@@ -9,6 +9,12 @@ const apiUrl = (Constants.expoConfig?.extra?.apiUrl as string) ?? "http://10.0.2
 
 export const api = axios.create({ baseURL: apiUrl });
 
+let onUnauthorized: (() => void) | null = null;
+
+export function setOnUnauthorized(callback: (() => void) | null) {
+  onUnauthorized = callback;
+}
+
 api.interceptors.request.use(async (config) => {
   const token = await AsyncStorage.getItem("token");
   if (token) {
@@ -16,3 +22,14 @@ api.interceptors.request.use(async (config) => {
   }
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) {
+      await AsyncStorage.multiRemove(["token", "usuario"]);
+      onUnauthorized?.();
+    }
+    return Promise.reject(error);
+  }
+);

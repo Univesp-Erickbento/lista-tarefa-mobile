@@ -6,6 +6,17 @@ export async function login(email: string, senha: string): Promise<{ token: stri
   return data;
 }
 
+export async function cadastrar(
+  nome: string,
+  email: string,
+  senha: string,
+  nomeFamilia: string,
+  endereco?: string
+): Promise<{ token: string; user: User }> {
+  const { data } = await api.post("/auth/cadastro", { nome, email, senha, nomeFamilia, endereco });
+  return data;
+}
+
 export async function listarMinhasTarefas(userId: string, data?: string): Promise<Task[]> {
   const { data: tasks } = await api.get("/tasks", { params: { assignedTo: userId, data } });
   return tasks;

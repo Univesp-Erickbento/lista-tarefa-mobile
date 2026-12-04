@@ -70,3 +70,13 @@ export interface RankingEntry {
   pontosSemana: number;
   posicao: number;
 }
+
+export interface Family {
+  id: string;
+  nome: string;
+  endereco?: string;
+  codigoConvite: string;
+  tipo: "PRINCIPAL" | "RAMO";
+  parentFamilyId?: string;
+  createdAt: string;
+}

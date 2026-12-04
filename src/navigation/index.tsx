@@ -4,6 +4,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { HomeScreen } from "../screens/HomeScreen";
 import { AddTaskScreen } from "../screens/AddTaskScreen";
 import { RankingScreen } from "../screens/RankingScreen";
+import { CatalogScreen } from "../screens/CatalogScreen";
+import { FamilyScreen } from "../screens/FamilyScreen";
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createNativeStackNavigator();
@@ -26,6 +28,8 @@ export function RootNavigation() {
     <NavigationContainer>
       <Tab.Navigator screenOptions={{ headerShown: false, tabBarActiveTintColor: "#1A1A18" }}>
         <Tab.Screen name="Hoje" component={HomeStackNavigator} />
+        <Tab.Screen name="Catálogo" component={CatalogScreen} />
+        <Tab.Screen name="Família" component={FamilyScreen} />
         <Tab.Screen name="Ranking" component={RankingScreen} />
       </Tab.Navigator>
     </NavigationContainer>

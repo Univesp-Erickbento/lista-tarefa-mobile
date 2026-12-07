@@ -4,6 +4,20 @@ Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.4.0] - 2026-12-07
+
+### Adicionado
+- Utilitário `src/utils/data.ts` com `intervaloDeHoje()` calculando início e fim do dia no fuso horário local do aparelho.
+- Funções `listarTarefasDaFamilia`, `avaliarTarefa`, `solicitarLinkDeSenha` e `redefinirSenha` em `src/api/tarefas.ts`.
+- Configuração `eas.json` com perfil `preview` para geração direta de `.apk` via EAS Build.
+
+### Alterado
+- `listarMinhasTarefas` agora envia intervalo `?inicio=...&fim=...` em vez de `?data=...`.
+- `HomeScreen` carrega tarefas da família inteira para administradores (`podeGerenciarTarefas`) e apenas as tarefas próprias para membros comuns.
+- Cálculo de pontos no cabeçalho da `HomeScreen` filtrado para somar somente as tarefas atribuídas ao usuário logado.
+- Botão `+ Adicionar tarefa` na `HomeScreen` exibido apenas para administradores.
+- Tratamento de erro ao falhar o carregamento de tarefas na `HomeScreen` com alerta ao usuário.
+
 ## [0.3.0] - 2026-12-04
 
 ### Adicionado

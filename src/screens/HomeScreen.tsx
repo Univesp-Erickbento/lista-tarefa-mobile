@@ -1,30 +1,40 @@
 import { useCallback, useState } from "react";
 import { View, Text, FlatList, StyleSheet, RefreshControl, Pressable, Alert } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import { concluirTarefa, listarMinhasTarefas } from "../api/tarefas";
+import { concluirTarefa, listarMinhasTarefas, listarTarefasDaFamilia } from "../api/tarefas";
 import { TaskItem } from "../components/TaskItem";
 import { useAuth } from "../context/AuthContext";
+import { intervaloDeHoje } from "../utils/data";
 import type { Task } from "../types";
 
 export function HomeScreen({ navigation }: any) {
   const { user, signOut } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [refreshing, setRefreshing] = useState(false);
-  const pontosTotal = tasks.reduce((soma, t) => soma + (t.pontosGanhos ?? 0), 0);
+
+  const admin = user?.podeGerenciarTarefas ?? false;
+
+  const minhasTarefas = tasks.filter((t) => t.assignedTo.id === user?.id);
+  const pontosTotal = minhasTarefas.reduce((soma, t) => soma + (t.pontosGanhos ?? 0), 0);
 
   const carregar = useCallback(async () => {
     if (!user?.id) return;
     setRefreshing(true);
     try {
-      const hoje = new Date().toISOString().slice(0, 10);
-      const dados = await listarMinhasTarefas(user.id, hoje);
+      // "Hoje" = meia-noite local até a meia-noite local seguinte (não o dia em UTC).
+      const intervalo = intervaloDeHoje();
+      // Admin enxerga as tarefas de toda a família; membro só as suas.
+      const dados = admin
+        ? await listarTarefasDaFamilia(intervalo)
+        : await listarMinhasTarefas(user.id, intervalo);
       setTasks(dados);
     } catch {
       setTasks([]);
+      Alert.alert("Não foi possível carregar as tarefas.");
     } finally {
       setRefreshing(false);
     }
-  }, [user?.id]);
+  }, [user?.id, admin]);
 
   useFocusEffect(
     useCallback(() => {
@@ -61,7 +71,7 @@ export function HomeScreen({ navigation }: any) {
       <FlatList
         data={tasks}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={{ gap: 8, paddingBottom: 80 }}
+        contentContainerStyle={{ gap: 8, paddingBottom: 90 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={carregar} />}
         renderItem={({ item }) => <TaskItem task={item} onConcluir={handleConcluir} />}
         ListEmptyComponent={
@@ -69,9 +79,11 @@ export function HomeScreen({ navigation }: any) {
         }
       />
 
-      <Pressable style={styles.botaoAdicionar} onPress={() => navigation.navigate("AdicionarTarefa")}>
-        <Text style={styles.botaoAdicionarTexto}>+ Adicionar tarefa</Text>
-      </Pressable>
+      {admin && (
+        <Pressable style={styles.botaoAdicionar} onPress={() => navigation.navigate("AdicionarTarefa")}>
+          <Text style={styles.botaoAdicionarTexto}>+ Adicionar tarefa</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

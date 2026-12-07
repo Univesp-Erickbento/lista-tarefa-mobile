@@ -1,5 +1,8 @@
 import { api } from "./client";
-import type { Task, RankingEntry, User, TaskTemplate, TemplateUserStats, Family, GrauParentesco } from "../types";
+import type { Avaliacao, Family, GrauParentesco, RankingEntry, Task, TaskTemplate, TemplateUserStats, User } from "../types";
+import type { Intervalo } from "../utils/data";
+
+// ---- Autenticação ----
 
 export async function login(email: string, senha: string): Promise<{ token: string; user: User }> {
   const { data } = await api.post("/auth/login", { email, senha });
@@ -17,13 +20,35 @@ export async function cadastrar(
   return data;
 }
 
-export async function listarMinhasTarefas(userId: string, data?: string): Promise<Task[]> {
-  const { data: tasks } = await api.get("/tasks", { params: { assignedTo: userId, data } });
-  return tasks;
+export async function solicitarLinkDeSenha(email: string): Promise<{ mensagem: string }> {
+  const { data } = await api.post("/auth/esqueci-senha", { email });
+  return data;
+}
+
+export async function redefinirSenha(token: string, novaSenha: string): Promise<{ mensagem: string }> {
+  const { data } = await api.post("/auth/redefinir-senha", { token, novaSenha });
+  return data;
+}
+
+// ---- Tarefas ----
+
+export async function listarMinhasTarefas(userId: string, intervalo?: Intervalo): Promise<Task[]> {
+  const { data } = await api.get("/tasks", { params: { assignedTo: userId, ...intervalo } });
+  return data;
+}
+
+export async function listarTarefasDaFamilia(intervalo?: Intervalo): Promise<Task[]> {
+  const { data } = await api.get("/tasks", { params: { ...intervalo } });
+  return data;
 }
 
 export async function concluirTarefa(id: string): Promise<Task> {
   const { data } = await api.patch(`/tasks/${id}/concluir`);
+  return data;
+}
+
+export async function avaliarTarefa(id: string, avaliacao: Avaliacao): Promise<Task> {
+  const { data } = await api.patch(`/tasks/${id}/avaliar`, { avaliacao });
   return data;
 }
 

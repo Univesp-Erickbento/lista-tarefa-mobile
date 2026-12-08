@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lista de Tarefas",
     "slug": "lista-tarefas-mobile",
-    "version": "0.4.0",
+    "version": "0.6.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "platforms": ["android"],
@@ -13,7 +13,7 @@
       }
     },
     "extra": {
-      "apiUrl": "http://192.168.15.4:8080"
+      "apiUrl": "http://192.168.2.140:8080"
     }
   }
 }

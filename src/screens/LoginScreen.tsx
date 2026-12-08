@@ -10,6 +10,7 @@ import {
   ScrollView,
 } from "react-native";
 import { login } from "../api/tarefas";
+import { getApiErrorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
 export function LoginScreen({ navigation }: any) {
@@ -31,7 +32,7 @@ export function LoginScreen({ navigation }: any) {
       const { token, user } = await login(email.trim(), senha);
       await signIn(token, user);
     } catch (err: any) {
-      setErro(err?.response?.data?.mensagem ?? "E-mail ou senha inválidos.");
+      setErro(getApiErrorMessage(err, "E-mail ou senha inválidos."));
     } finally {
       setEntrando(false);
     }
@@ -56,6 +57,7 @@ export function LoginScreen({ navigation }: any) {
             keyboardType="email-address"
             autoComplete="email"
             placeholder="seu@email.com"
+            aria-label="E-mail"
           />
 
           <Text style={styles.label}>Senha</Text>
@@ -65,6 +67,7 @@ export function LoginScreen({ navigation }: any) {
             onChangeText={setSenha}
             secureTextEntry
             placeholder="••••••"
+            aria-label="Senha"
           />
 
           {erro && <Text style={styles.erro}>{erro}</Text>}

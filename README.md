@@ -22,8 +22,9 @@ npm run android
 
 ## Configurando a URL da API
 
-Editar `app.json`, campo `expo.extra.apiUrl`:
+Configurar a URL em `app.json`, campo `expo.extra.apiUrl`, ou definir `EXPO_PUBLIC_API_URL` no ambiente de execução:
 
+- **Exemplo para aparelho físico:** `EXPO_PUBLIC_API_URL=http://192.168.2.140:8080 npx expo start`
 - **Emulador Android**: use `http://10.0.2.2:8080` (é como o emulador
   enxerga o "localhost" da sua máquina) — já está configurado assim por
   padrão.

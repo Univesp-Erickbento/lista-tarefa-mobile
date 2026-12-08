@@ -112,7 +112,34 @@ export async function listarFamilias(): Promise<Family[]> {
   return data;
 }
 
+export async function listarTodasFamilias(): Promise<Family[]> {
+  const { data } = await api.get("/families/all");
+  return data;
+}
+
+export async function buscarFamilia(familyId: string): Promise<Family> {
+  const { data } = await api.get(`/families/${familyId}`);
+  return data;
+}
+
+export async function editarFamilia(
+  familyId: string,
+  payload: { nome?: string; endereco?: string }
+): Promise<Family> {
+  const { data } = await api.patch(`/families/${familyId}`, payload);
+  return data;
+}
+
+export async function excluirFamilia(familyId: string): Promise<void> {
+  await api.delete(`/families/${familyId}`);
+}
+
 export async function criarRamoFamilia(payload: { nome: string; endereco?: string }): Promise<Family> {
   const { data } = await api.post("/families", payload);
+  return data;
+}
+
+export async function vincularRamoFamilia(familiaPaiId: string, codigoRamo: string): Promise<Family> {
+  const { data } = await api.post(`/families/${familiaPaiId}/vincular-ramo`, { codigoRamo });
   return data;
 }

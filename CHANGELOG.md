@@ -4,6 +4,33 @@ Todas as mudanças relevantes deste projeto serão registradas neste arquivo.
 
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.6.0] - 2026-12-07
+
+### Adicionado
+- Funções de CRUD de famílias e ramos em `src/api/tarefas.ts`: `listarTodasFamilias` (`GET /families/all`), `buscarFamilia` (`GET /families/{familyId}`), `editarFamilia` (`PATCH /families/{familyId}`) e `excluirFamilia` (`DELETE /families/{familyId}`).
+- Modal de edição (e exclusão para ramos) na aba **Família** (`FamilyScreen`), buscando os dados atualizados ao abrir e salvando alterações de nome e endereço.
+
+### Alterado
+- `FamilyScreen` passou a usar `GET /families/all` para administradores (`podeGerenciarTarefas`) e ocultar ações administrativas (`+ Membro`, `Atribuir`, `+ Novo ramo`, `Editar`) para membros comuns.
+
+### Corrigido
+- Corrigida a exibição de mensagens de erro nos fluxos de criar e vincular ramo na `FamilyScreen` (uso de `setErroRamo`).
+
+## [0.5.0] - 2026-12-07
+
+### Adicionado
+- Opção **Vincular família existente** no modal **Famílias e ramos**, com código da família em maiúsculas e estados de carregamento.
+- Integração com `POST /families/{familiaPaiId}/vincular-ramo` usando `{ "codigoRamo": "..." }` e atualização automática da lista após sucesso.
+- Suporte à variável `EXPO_PUBLIC_API_URL` e ao timeout explícito de 10 segundos nas requisições HTTP.
+
+### Alterado
+- URL padrão da API em `app.json` configurada como `http://192.168.2.140:8080` para testes em aparelho físico na rede local.
+- Criação de ramos desabilita ações durante a requisição e mostra mensagens de erro diretamente no modal.
+- Tela de login informa falhas de conexão e timeout de forma amigável em vez de permanecer carregando indefinidamente.
+
+### Corrigido
+- Mantida a configuração `android:usesCleartextTraffic="true"` para permitir HTTP local no Android.
+
 ## [0.4.0] - 2026-12-07
 
 ### Adicionado
